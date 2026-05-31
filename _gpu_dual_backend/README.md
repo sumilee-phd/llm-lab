@@ -1,6 +1,6 @@
 # GPU 구간 듀얼 백엔드 블루프린트 (Windows · macOS 공용)
 
-Tier 2 교재(25·24·23·09·27·06·15)의 **GPU 의존 구간**(파인튜닝·증류·디퓨전·양자화·RLHF)을
+Tier 2 교재(14·15·18·19·20·23·24)의 **GPU 의존 구간**(파인튜닝·증류·디퓨전·양자화·RLHF)을
 **개념 주석으로 우회하지 않고 실제로 실행**하기 위한 공용 패턴입니다.
 
 ## 핵심 원칙
@@ -20,14 +20,14 @@ PyTorch 자체가 Apple Silicon의 `mps`를 지원하므로, MLX turnkey가 없�
 
 | 파일 | GPU 주제 | 해당 교재 | macOS | Windows(팩트체크) | 검증 |
 |------|---------|----------|-------|------------------|------|
-| `01_finetune_lora.py` | LoRA/PEFT 생성 파인튜닝 | 27·06·15·24 | MLX(`mlx-lm`) | `transformers`+`peft` | ✅ 양쪽 실행 |
-| `02_quantize.py` | 양자화(추론 최적화) | 06·15 | MLX 4bit | CUDA bnb / CPU 동적양자화 | ✅ MLX 실행 |
-| `03_classification_finetune.py` | 텍스트 분류 파인튜닝 | 25·23·09 | torch(mps) | `transformers` v5 Trainer | ✅ 실행 |
-| `04_distillation.py` | 지식 증류 | 23 | torch(mps) | v5 custom `compute_loss` | ✅ 실행 |
-| `05_diffusion.py` | 스테이블 디퓨전 | 24 | torch(mps) | `diffusers` cuda | API 검증(모델 다운로드 시 실행) |
-| `06_rlhf_dpo.py` | RLHF / 선호정렬(DPO) | 27 | torch(mps) | `trl` v1.0 DPO | ✅ 실행 |
+| `01_finetune_lora.py` | LoRA/PEFT 생성 파인튜닝 | 15·19·23·24 | MLX(`mlx-lm`) | `transformers`+`peft` | ✅ 양쪽 실행 |
+| `02_quantize.py` | 양자화(추론 최적화) | 23·24 | MLX 4bit | CUDA bnb / CPU 동적양자화 | ✅ MLX 실행 |
+| `03_classification_finetune.py` | 텍스트 분류 파인튜닝 | 14·18·20 | torch(mps) | `transformers` v5 Trainer | ✅ 실행 |
+| `04_distillation.py` | 지식 증류 | 18 | torch(mps) | v5 custom `compute_loss` | ✅ 실행 |
+| `05_diffusion.py` | 스테이블 디퓨전 | 15 | torch(mps) | `diffusers` cuda | API 검증(모델 다운로드 시 실행) |
+| `06_rlhf_dpo.py` | RLHF / 선호정렬(DPO) | 19 | torch(mps) | `trl` v1.0 DPO | ✅ 실행 |
 
-> 09·15는 RAG/추론최적화 등 비-GPU 구간이 많아, GPU 부분만 위 파일을 공유 재사용.
+> 20·23은 RAG/추론최적화 등 비-GPU 구간이 많아, GPU 부분만 위 파일을 공유 재사용.
 
 ## 🔎 Windows 경로 최신 팩트체크 (2026-05 기준, 지식컷오프 이후 변경 반영)
 

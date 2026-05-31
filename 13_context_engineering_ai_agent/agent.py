@@ -28,6 +28,7 @@ llm = get_gemini_chat_model(temperature=0)
 
 # Memory (기억)
 memory = ConversationBufferMemory(memory_key="chat_history", return_messages=True) # [수정] return_messages=True 추가
+CODE_FENCE = "`" * 3
 
 
 def setup_project_environment():
@@ -61,14 +62,14 @@ def create_context_bundle(error_log: str, source_file_path: str) -> str:
 당신의 임무는 아래 오류 로그와 관련 소스 코드를 분석하여 버그를 수정하는 것입니다.
 
 #### 1. 오류 로그
-```
+{CODE_FENCE}
 {error_log}
-```
+{CODE_FENCE}
 
 #### 2. 관련 소스 코드 (`{source_file_path}`)
-```python
+{CODE_FENCE}python
 {source_code}
-```
+{CODE_FENCE}
 """ 
 
 # --- 3. 에이전트 초기화 (파이프라인 조립) ---

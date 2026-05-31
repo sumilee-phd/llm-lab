@@ -1,26 +1,46 @@
-# LLM Lab
+# LLM Lab — LLM/RAG/AI 에이전트 교재 실습 워크스페이스
 
-LLM/RAG/AI agent textbook practice workspace.
+배재대 소프트웨어공학부 · 2026 LLM 실습 교재 28권의 실습 코드 모음.
 
-## Structure
+## 번호 체계
 
-- `21_context_engineering_ai_agent/` - 21번 교재, `컨텍스트 엔지니어링으로 완성하는 AI 에이전트`
+> **폴더 번호 = 학습 선행순서(1→28)** 입니다. 번호 순서대로 학습하면 입문→초급→중급→고급→전문 단계를 자연스럽게 밟습니다.
+> (2026-06 기준으로 책번호와 학습순서를 단일 번호로 통일했습니다.)
 
-Future textbook practices should be added as numbered folders, for example:
+공용 실행 스택: **Gemini API(`GOOGLE_API_KEY`) + LangChain 1.x**, CPU만으로 실행. (로컬 무비용 스모크: Ollama `gemma3n:e4b`)
 
-- `10_rag_advanced/`
-- `18_practical_rag/`
+## 실습 코드 보유 (CPU + API로 즉시 실행 — Tier 1)
 
-## Current Policy
+| # | 폴더 | Lv |
+|---|------|----|
+| 01 | `01_두잇LLM에이전트입문` | Lv.2 |
+| 02 | `02_테디노트RAG기본편` | Lv.2 |
+| 03 | `03_랭체인랭그래프` | Lv.2 |
+| 04 | `04_챗GPT랭체인LLM앱` | Lv.2 |
+| 05 | `05_실전LLM앱개발` | Lv.3 |
+| 06 | `06_러닝랭체인` | Lv.3 |
+| 07 | `07_AI에이전트마스터클래스` | Lv.3 |
+| 08 | `08_LangGraph에이전트서비스` | Lv.3 |
+| 09 | `09_요즘AI에이전트개발` | Lv.3 |
+| 10 | `10_이것이멀티에이전트다` | Lv.3 |
+| 11 | `11_랭체인RAG실전LLM` | Lv.3 |
+| 12 | `12_LangChain구글클라우드` | Lv.3 |
+| 13 | `13_context_engineering_ai_agent` | Lv.3 |
+| 16 | `16_LLM개발애플리케이션` | Lv.3 |
+| 17 | `17_실전LLM한빛` | Lv.3 |
+| 21 | `21_테디노트RAG심화편` | Lv.4 |
+| 22 | `22_실전RAG생성형AI` | Lv.4 |
 
-- Default paid API path: Gemini API via `GOOGLE_API_KEY`
-- Local no-cost smoke path: Ollama via `gemma3n:e4b`
-- OpenAI API keys are not required for the updated 21번 교재 examples.
+## GPU 구간 (Tier 2) — `_gpu_dual_backend/`
 
-## 21번 교재 Status
+14·15·18·19·20·23·24번 교재의 GPU 의존 구간(LoRA·양자화·분류·증류·디퓨전·DPO)을
+Mac(MLX/mps)·Windows(torch+CUDA) 듀얼 백엔드로 실행. 자세한 내용은 `_gpu_dual_backend/README.md` 참조.
 
-- Folder: `21_context_engineering_ai_agent/`
-- Verification date: 2026-05-29
-- Full harness: `../contextengineeringbook/.venv/bin/python run_all_examples.py`
-- Result: `ALL_EXAMPLES_PASSED`
-- Real API path verified with Gemini chat and `models/gemini-embedding-2` embeddings.
+## 이론·설계 중심 (Tier 3) — 코드 없음
+
+25(AI 에이전트 엔지니어링) · 26(에이전트 시대의 AI 시스템 설계) · 27(LLMOps) · 28(LLM 서비스 설계와 최적화)는
+개념·설계 중심이라 실행 코드 대신 노션 분석 페이지로 학습.
+
+## 상세 분석
+
+각 교재의 개요·난이도·강의 요소·실습 링크·검증 결과는 Notion 「202606_LLM실습」 마스터 인덱스 참조.

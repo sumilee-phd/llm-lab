@@ -81,6 +81,7 @@ def write_file(file_path: str, content: str) -> str:
         return f"파일 쓰기 오류: {e}"
 
 developer_tools = [read_file, write_file]
+CODE_FENCE = "`" * 3
 
 
 # --- 3. [수정됨] 통합형 ExperienceDB ---
@@ -265,13 +266,13 @@ class CodeRefactoringAgent:
 당신의 임무는 아래 오류 로그와 관련 소스 코드를 분석하여 버그를 수정하는 것입니다.
 
 #### 1. 오류 로그
-```
+{CODE_FENCE}
 {error_log}
-```
+{CODE_FENCE}
 #### 2. 관련 소스 코드 (`{source_file_path}`)
-```python
+{CODE_FENCE}python
 {source_code}
-```
+{CODE_FENCE}
 """
 
     def run(self, bug_report):
